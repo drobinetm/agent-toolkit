@@ -12,6 +12,7 @@ Open tools for AI coding agents: portable skills today, with MCP servers, plugin
 | [prompt-optimizer](skills/prompt-optimizer/README.md) | Creates, optimizes, diagnoses and fixes prompts and system prompts for any model using a 6-lever method. |
 | [precise-research](skills/precise-research/README.md) | Research and fact-checking discipline: verify against current documentation before answering. |
 | [token-discipline](skills/token-discipline/README.md) | Keeps context and token usage low without losing technical accuracy. |
+| [laravel-quality-gate](skills/laravel-quality-gate/README.md) | Runs Pint, Larastan and a SonarQube scan on only the modified PHP files of a Laravel project, and can create a `[TASKID]` commit. |
 
 ## Quick install (any agent)
 
