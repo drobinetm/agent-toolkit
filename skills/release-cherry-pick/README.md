@@ -4,7 +4,7 @@ Drives the [release-cherry-pick](https://github.com/drobinetm/release-cherry-pic
 
 Works the same in Claude Code, OpenCode, Codex, Cursor and any agent that can run shell commands and read and write files.
 
-**Order matters:** tasks that depend on each other are not chained in one run. The tool blocks a task that needs code only another unreleased task adds, so release the base task first, get it into staging, then the dependent ones.
+**Dependencies come first:** when a task needs code another task of the run adds, the tool releases the base first and stacks the dependent MR on it. MR descriptions are professional (title, bullets, what it resolves), in the language of `release.mrLanguage` (`en` by default, `es`), and never name the model or the agent.
 
 Needs the `release-cherry-pick` CLI on the machine (see its repository). Never pushes or opens an MR unless the user explicitly asks.
 
