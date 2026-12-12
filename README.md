@@ -13,6 +13,7 @@ Open tools for AI coding agents: portable skills today, with MCP servers, plugin
 | [precise-research](skills/precise-research/README.md) | Research and fact-checking discipline: verify against current documentation before answering. |
 | [token-discipline](skills/token-discipline/README.md) | Keeps context and token usage low without losing technical accuracy. |
 | [laravel-quality-gate](skills/laravel-quality-gate/README.md) | Runs Pint, Larastan and a SonarQube scan on only the modified PHP files of a Laravel project, and can create a `[TASKID]` commit. |
+| [release-cherry-pick](skills/release-cherry-pick/README.md) | Releases tasks onto a release branch with the release-cherry-pick CLI, using the agent's own model to resolve conflicts. |
 
 ## Quick install (any agent)
 
