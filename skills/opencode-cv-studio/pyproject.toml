@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opencode-cv-studio"
+version = "0.1.0"
+description = "A layout-preserving, AI-assisted CV editing workflow for OpenCode"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["lxml>=4.9", "python-docx>=1.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+cvstudio = "cvstudio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

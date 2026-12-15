@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "template": "template.docx",
+  "markdown": "letter-template.md",
+  "paragraph_count": 14,
+  "notes": [
+    "Do not delete or duplicate block IDs.",
+    "Images and layout are retained in template.docx; image files in assets are reference copies.",
+    "Existing hyperlink URLs are retained from the template. To change a URL, update it in Word or extend the importer."
+  ]
+}

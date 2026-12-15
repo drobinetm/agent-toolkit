@@ -1,0 +1,24 @@
+# This file is a structured working profile, not an independent source of truth.
+# Populate or verify each field before using it to make claims in tailored CVs.
+identity:
+  full_name: "Diovi Robinet Morales"
+  headline: "Senior Software Engineer · Full Stack Developer"
+  location: ""
+  email: ""
+  phone: ""
+  portfolio: ""
+  linkedin: ""
+  github: ""
+preferences:
+  default_language: "en"
+  writing_style: "clear, direct, credible; avoid inflated wording"
+  require_fact_confirmation: true
+  preserve_original_docx: true
+career_facts:
+  # Add verified employment, education, skills, projects, certifications, and languages.
+  # Keep source/evidence notes for claims that may be used in applications.
+  employment: []
+  projects: []
+  skills: []
+  certifications: []
+  languages: []

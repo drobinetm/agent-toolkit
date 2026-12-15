@@ -14,6 +14,9 @@ Open tools for AI coding agents: portable skills today, with MCP servers, plugin
 | [token-discipline](skills/token-discipline/README.md) | Keeps context and token usage low without losing technical accuracy. |
 | [laravel-quality-gate](skills/laravel-quality-gate/README.md) | Runs Pint, Larastan and a SonarQube scan on only the modified PHP files of a Laravel project, and can create a `[TASKID]` commit. |
 | [release-cherry-pick](skills/release-cherry-pick/README.md) | Releases tasks onto a release branch with the release-cherry-pick CLI, using the agent's own model to resolve conflicts. |
+| [opencode-cv-studio](skills/opencode-cv-studio/README.md) | OpenCode bundle + CLI (Python): edits a CV in Markdown while preserving the layout of the source DOCX, with agents, commands and a `cvstudio` CLI. |
+
+> `opencode-cv-studio` is not a portable skill: it is an OpenCode bundle shipped with a Python package, so it has no root `SKILL.md`. It is listed here because it lives under `skills/` with the rest. Its own README explains the install (`pip install -e '.[dev]'` plus the `.opencode/` folder).
 
 ## Quick install (any agent)
 
