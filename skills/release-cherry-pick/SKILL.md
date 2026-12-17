@@ -96,26 +96,32 @@ Add them with `--mr-description-append-file <path>` (or `--mr-description-append
 
 Only when the user said they use Zoho (first question of the preflight). When a release is done, add a comment to the Zoho task that tracks the release, with: the release branch(es), the MR link(s) with their numbers, and the tasks included (the associated type-I ones too). Find that task from the user's request or the file; **if it is not clear which one it is, ask the user, one question, and wait**. Show the comment text and the task, and post it only after the user accepts. This needs the Zoho MCP checked in the preflight: if it is not installed, not authenticated or cannot read comments, give the user the text to paste and say why. Check afterwards that the comment is there.
 
-## Release list from the file
+## Release list (merge order)
 
-When the user asks for the list of the release's tasks, build it from the file passed as parameter plus the plan (and the MR numbers, if the MRs already exist). Read-only: it changes nothing. Write it in the user's language, grouped in chains, in merge order, like this:
+At the **end of every run** (and whenever the user asks), build the merge-order list from the file passed as parameter plus the plan, and show it in the final summary. When the run used `--file <path>`, also write it next to that file as `<file>-resultado.md` (same name without extension, plus `-resultado.md`); without a file, only show it. If that file already exists, tell the user and do not overwrite it without asking. Writing the list changes nothing else. Write it in the user's language, grouped in chains, in merge order, like this:
 
 ```
 Chain A: Reminders. Merge in this order.
     1. ✅ PB-T1468 (!3461 → staging). Goes first.
     2. ⭕ PB-T1424 (!3462). Goes after !3461.
-    3. ⭕ refactor-reminder-morph (!3463, no task). Goes after !3462.
-    4. ⭕ PB-T1426 (!3464), PB-I3242 (!3469) and PB-T1427 (!3476).
+    3. ⭕ refactor-reminder-morph (!3463, no task). Goes after !3462. It is the branch the next MRs hang from.
+    4. ⭕ PB-T1426 (!3464), PB-T1431 (!3465) and PB-I3242 (!3469).
        They go after !3463, in any order among themselves.
+    5. ⭕ PB-I3246 (!3478). Goes after !3476 (T1427), because it points at its branch.
+Chain B: KPIs.
+    1. ✅ PB-T1480 (!3451 → staging). Goes first.
+    2. ⭕ PB-T1481 (!3444). Goes after !3451.
 Independent (→ staging, any order)
     - ✅ PB-T1668 (!3480)
-    - ✅ PB-T1697 and PB-T1698 (!3487)
 ```
 
-- **One chain per group of stacked MRs** (`prerequisites` and the base each MR targets); what does not depend on anything goes under "Independent".
-- ✅ = its MR targets staging (goes first in its chain, or independent); ⭕ = it is stacked on another MR and goes after it. Write the MR as `!<number> → staging` for the first and "Goes after !<n>" for the rest; several MRs on the same base share one line "in any order among themselves".
-- A branch without a task ID is listed by its branch name, with "no task". Associated type-I tasks appear with the MR that carries them.
-- Before the MRs exist (no `--push`) leave out the `!<number>`. Never invent a number or a dependency: take them from the plan and from GitLab, and say what you could not confirm.
+- **One chain per dependency tree**, steps numbered in merge order. MRs that hang from the same base share one step, "in any order among themselves". Independent MRs go last, under "Independent (→ staging, any order)".
+- ✅ = the MR targets staging (or is ready to enter); ⭕ = it is stacked and waits for its base.
+- **Each line:** the task (plus the type-I tasks that travel inside it), the MR number and target, and one phrase "Goes after !N" saying what it depends on; if an MR points at another MR's branch, say which ("because it points at its branch").
+- MRs that are not a task of the file but are a dependency (a base branch without a task, or a task brought in as a prerequisite) are listed too, marked "no task" or "was not in the source file".
+- Mark **Draft** on each MR that is one.
+- Add a note when an MR has to be re-pointed to staging once its base enters.
+- **Only verified data:** take branches, MR numbers, targets and Draft state from `git ls-remote` and the GitLab API (or `glab`), and the dependencies from the plan; never from the run's memory. Before the MRs exist (no `--push`) leave out the `!<number>`. Say what you could not confirm; never invent a number or a dependency.
 
 ## Agents
 
