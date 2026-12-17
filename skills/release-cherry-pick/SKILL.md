@@ -37,7 +37,7 @@ When the user gives several tasks, pass them all in one run (`-b A,B`), with eac
 
 ## Merge request text
 
-MR descriptions are written by the tool in `release.mrLanguage` (`en` by default, `es`): title, branch facts, bullets of what it resolves, scope, dependencies and what to review. **Never put the model, the agent or its name in anything that goes to the MR** (title, description, labels, comments, commit messages): do not pass `--host-agent` unless the user asks, and translate the task titles you pass in `--title` to the MR's language.
+MR descriptions are written by the tool in `release.mrLanguage` (`en` by default, `es`): title, branch facts, bullets of what it resolves, scope, dependencies and what to review. **The MR describes the changes; it does not need to name the model or the agent, and you never hide that an agent took part.** The MR is a Draft whenever you decided anything and its review list says what you resolved, so reviewers can see it. Do not pass `--host-agent` unless the team asks to name the agent (ask the user once if you do not know their policy). Translate the task titles you pass in `--title` to the MR's language.
 
 ## Workflow
 
@@ -79,11 +79,11 @@ Only relevant when the run pushes and opens MRs (`--push` with `release.autoCrea
 
 The file (`--file`) can hold tasks of type I (`PB-I3242`, an incident-type task) next to the usual ones. In the plan, decide for each one whether it has **its own release** (its own source branch, release branch and MR) or is **associated** to another task: no branch of its own, or its commits ride in another task's release. Say so to the user per task. An associated one gets no MR: it must appear **in the description of the MR that carries it**.
 
-The tool has no option to add text to an MR description (check `release --help`; do not invent one). So, once that MR exists and **after the user accepts** (see the approval rule), append to its description, keeping the tool's text untouched, a short section in `release.mrLanguage`: "Related tasks (no MR of their own)", one line per task: `PB-I3242: <title from the file>`. Use the GitLab access you have (`glab`, the API or an MCP) and read the description back to confirm it. Never put the agent's name in it.
+The tool has no option to add text to an MR description (check `release --help`; do not invent one). So, once that MR exists and **after the user accepts** (see the approval rule), append to its description, keeping the tool's text untouched, a short section in `release.mrLanguage`: "Related tasks (no MR of their own)", one line per task: `PB-I3242: <title from the file>`. Use the GitLab access you have (`glab`, the API or an MCP) and read the description back to confirm it. 
 
 ## Zoho task of the release
 
-When a release is done, add a comment to the Zoho task that tracks the release, with: the release branch(es), the MR link(s) with their numbers, and the tasks included (the associated type-I ones too). Find that task from the user's request or the file; **if it is not clear which one it is, ask the user, one question, and wait**. Show the comment text and the task, and post it only after the user accepts. This needs the Zoho MCP checked in the preflight: if it is not installed or not authenticated, give the user the text to paste and say why. Check afterwards that the comment is there. No model or agent name in it.
+When a release is done, add a comment to the Zoho task that tracks the release, with: the release branch(es), the MR link(s) with their numbers, and the tasks included (the associated type-I ones too). Find that task from the user's request or the file; **if it is not clear which one it is, ask the user, one question, and wait**. Show the comment text and the task, and post it only after the user accepts. This needs the Zoho MCP checked in the preflight: if it is not installed or not authenticated, give the user the text to paste and say why. Check afterwards that the comment is there.
 
 ## Release list from the file
 
@@ -108,7 +108,7 @@ Independent (→ staging, any order)
 
 ## Agents
 
-The workflow is the same in Claude Code, OpenCode, Codex, Cursor and any agent that can run shell commands and read and write files: nothing in it depends on a particular agent. Do not pass `--host-agent`: it puts the agent's name in the MR and the summary. Only if the user asks for it, pass their chosen name. The model that answers is whatever model is active in your session.
+The workflow is the same in Claude Code, OpenCode, Codex, Cursor and any agent that can run shell commands and read and write files: nothing in it depends on a particular agent. `--host-agent` puts the agent's name in the MR and the summary: pass it only when the team asks to name the agent, with the name they choose. The Draft status and the review list already show that an agent decided something. The model that answers is whatever model is active in your session.
 
 ## Reading the output
 
