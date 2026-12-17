@@ -2,3 +2,12 @@
 *.swp
 .atl/
 .codegraph/
+
+# IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+*.swp
+*~
+.vscode/
