@@ -11,3 +11,8 @@ Thumbs.db
 *.swp
 *~
 .vscode/
+
+# Secrets
+.env
+.env.*
+!.env.example
