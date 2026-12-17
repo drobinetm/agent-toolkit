@@ -74,6 +74,37 @@ Only relevant when the run pushes and opens MRs (`--push` with `release.autoCrea
 - **Do not ask the user who reviews or who is assigned: use what the tool has saved.** Before a `--push` run, read both lists with `config --show`, put `release.defaultReviewers` in the answers file as `reviewerUsernames`, and tell the user who will review and who will be assigned. Ask only if the user themselves wants someone else (reviewers: they say who and you answer it; assignees: they change it with `config --init`), or if both lists are empty (say so; answer `[]` only if the user agrees). Never invent usernames.
 - A username that is not a member of the GitLab project makes the MR creation fail: if that happens, report it and ask the user for a valid one.
 
+## Type-I tasks without their own MR
+
+The file (`--file`) can hold tasks of type I (`PB-I3242`, an incident-type task) next to the usual ones. In the plan, decide for each one whether it has **its own release** (its own source branch, release branch and MR) or is **associated** to another task: no branch of its own, or its commits ride in another task's release. Say so to the user per task. An associated one gets no MR: it must appear **in the description of the MR that carries it**.
+
+The tool has no option to add text to an MR description (check `release --help`; do not invent one). So, once that MR exists and **after the user accepts** (see the approval rule), append to its description, keeping the tool's text untouched, a short section in `release.mrLanguage`: "Related tasks (no MR of their own)", one line per task: `PB-I3242: <title from the file>`. Use the GitLab access you have (`glab`, the API or an MCP) and read the description back to confirm it. Never put the agent's name in it.
+
+## Zoho task of the release
+
+When a release is done, add a comment to the Zoho task that tracks the release, with: the release branch(es), the MR link(s) with their numbers, and the tasks included (the associated type-I ones too). Find that task from the user's request or the file; **if it is not clear which one it is, ask the user, one question, and wait**. Show the comment text and the task, and post it only after the user accepts. If you have no Zoho access, give the user the text to paste. Check afterwards that the comment is there. No model or agent name in it.
+
+## Release list from the file
+
+When the user asks for the list of the release's tasks, build it from the file passed as parameter plus the plan (and the MR numbers, if the MRs already exist). Read-only: it changes nothing. Write it in the user's language, grouped in chains, in merge order, like this:
+
+```
+Chain A: Reminders. Merge in this order.
+    1. ✅ PB-T1468 (!3461 → staging). Goes first.
+    2. ⭕ PB-T1424 (!3462). Goes after !3461.
+    3. ⭕ refactor-reminder-morph (!3463, no task). Goes after !3462.
+    4. ⭕ PB-T1426 (!3464), PB-I3242 (!3469) and PB-T1427 (!3476).
+       They go after !3463, in any order among themselves.
+Independent (→ staging, any order)
+    - ✅ PB-T1668 (!3480)
+    - ✅ PB-T1697 and PB-T1698 (!3487)
+```
+
+- **One chain per group of stacked MRs** (`prerequisites` and the base each MR targets); what does not depend on anything goes under "Independent".
+- ✅ = its MR targets staging (goes first in its chain, or independent); ⭕ = it is stacked on another MR and goes after it. Write the MR as `!<number> → staging` for the first and "Goes after !<n>" for the rest; several MRs on the same base share one line "in any order among themselves".
+- A branch without a task ID is listed by its branch name, with "no task". Associated type-I tasks appear with the MR that carries them.
+- Before the MRs exist (no `--push`) leave out the `!<number>`. Never invent a number or a dependency: take them from the plan and from GitLab, and say what you could not confirm.
+
 ## Agents
 
 The workflow is the same in Claude Code, OpenCode, Codex, Cursor and any agent that can run shell commands and read and write files: nothing in it depends on a particular agent. Do not pass `--host-agent`: it puts the agent's name in the MR and the summary. Only if the user asks for it, pass their chosen name. The model that answers is whatever model is active in your session.
